@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competitor Comparison - Algo Trading Platforms</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .main-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 16px;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: #718096;
+            margin-bottom: 32px;
+        }
+        
+        .competitor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .competitor-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            border-top: 6px solid;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .competitor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+        }
+        
+        .competitor-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--brand-color);
+        }
+        
+        .algotest {
+            --brand-color: linear-gradient(135deg, #ff6b35, #f7931e);
+        }
+        
+        .streak {
+            --brand-color: linear-gradient(135deg, #387be5, #4285f4);
+        }
+        
+        .tradetron {
+            --brand-color: linear-gradient(135deg, #00c851, #4caf50);
+        }
+        
+        .quantiply {
+            --brand-color: linear-gradient(135deg, #9c27b0, #e91e63);
+        }
+        
+        .competitor-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        
+        .competitor-logo {
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--brand-color);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .rating {
+            background: #f7fafc;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .tagline {
+            font-size: 16px;
+            color: #4a5568;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+        
+        .features-section {
+            margin-bottom: 24px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-icon {
+            font-size: 16px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+        
+        .strength { color: #38a169; }
+        .weakness { color: #e53e3e; }
+        .neutral { color: #ed8936; }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #e6fffa, #f0fff4);
+            border: 1px solid #38a169;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+        
+        .highlight-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2f855a;
+            margin-bottom: 8px;
+        }
+        
+        .highlight-content {
+            font-size: 13px;
+            color: #276749;
+            line-height: 1.5;
+        }
+        
+        .pricing-section {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 24px;
+        }
+        
+        .pricing-label {
+            font-size: 14px;
+            color: #718096;
+            margin-bottom: 8px;
+        }
+        
+        .pricing-value {
+            font-size: 24px;
+            font-weight: 700;
+            background: var(--brand-color);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .market-position {
+            background: #edf2f7;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 16px;
+            font-size: 12px;
+            text-align: center;
+            color: #4a5568;
+        }
+        
+        .screenshot-placeholder {
+            background: #f1f5f9;
+            border: 2px dashed #cbd5e0;
+            border-radius: 12px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 16px 0;
+            color: #718096;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        .comparison-summary {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto 0;
+            max-width: 1000px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            border-top: 6px solid #667eea;
+        }
+        
+        .summary-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        
+        .summary-item {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        
+        .summary-item-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 12px;
+        }
+        
+        .summary-content {
+            font-size: 14px;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="main-title">Competitor Analysis: Algo Trading Platforms</h1>
+        <p class="subtitle">Comprehensive comparison of leading backtesting and algorithmic trading platforms in India</p>
+    </div>
+    
+    <div class="competitor-grid">
+        <div class="competitor-card algotest">
+            <div class="competitor-header">
+                <div class="competitor-logo">AlgoTest</div>
+                <div class="rating">⭐ 4.2/5</div>
+            </div>
+            <div class="tagline">Options trading strategies specialist</div>
+            
+            <div class="screenshot-placeholder">
+                AlgoTest Dashboard Screenshot<br>
+                <small>Visual strategy builder interface</small>
+            </div>
+            
+            <div class="highlight-box">
+                <div class="highlight-title">🎯 Key Differentiator</div>
+                <div class="highlight-content">
+                    Specialized focus on options trading with comprehensive Greeks analysis and visual strategy builder
+                </div>
+            </div>
+            
+            <div class="features-section">
+                <div class="section-title">✅ Strengths</div>
+                <ul class="features-list">
+                    <li class="feature-item">
+                        <span class="feature-icon strength">✓</span>
+                        <span>Drag-and-drop strategy builder (no coding required)</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon strength">✓</span>
+                        <span>Comprehensive options Greeks analysis (Delta, Gamma, Vega, Theta)</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon strength">✓</span>
+                        <span>7.5+ years of historical backtesting data</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon strength">✓</span>
+                        <span>45+ broker integrations for seamless execution</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon strength">✓</span>
+                        <span>Active community (14k+ Telegram users)</span>
+                    </li>
+                </ul>
+                
+                <div class="section-title">⚠️ Weaknesses</div>
+                <ul class="features-list">
+                    <li class="feature-item">
+                        <span class="feature-icon weakness">❌</span>
+                        <span>Limited to Indian markets only</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon neutral">⚠️</span>
+                        <span>Steeper learning curve for complete beginners</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="pricing-section">
+                <div class="pricing-label">Starting Price</div>
+                <div class="pricing-value">₹499/month</div>
+            </div>
+            
+            <div class="market-position">
+                Market Position: Premium options trading platform with strong community
+            </div>
+        </div>
+        
+        <div class="competitor-card streak">
+            <div class="competitor-header">
+                <div class="competitor-logo">Zerodha Streak</div>
+                <div class="rating">⭐ 4.0/5</div>
+            </div>
+            <div class="tagline">Beginner-friendly semi-automated trading</div>
+            
+            <div class="screenshot-placeholder">
+                Zerodha Streak Interface<br>
+                <small>Visual strategy creation workflow</small>
+            </div>
+            
+            <div class="highlight-box">
+                <div class="highlight-title">🎯 Key Differentiator</div>
+                <div class="highlight-content">
+                    Perfect entry point for beginners with intuitive visual interface and Zerodha ecosystem integration
+                </div>
+            </div>
+            
+            <div class="features-section">
+                <div class="section-title">✅ Strengths</div>
+                <ul class="features-list">
+                    <li class="feature-item">
+                        <span class="feature-icon strength">✓</span>
+                        <span>Extremely beginner-friendly interface</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon strength">✓</span>
+                        <span>No coding knowledge required</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon strength">✓</span>
+                        <span>Extensive library of pre-built strategies</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon strength">✓</span>
+                        <span>Seamless Zerodha brokerage integration</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon strength">✓</span>
+                        <span>Paper trading simulation available</span>
+                    </li>
+                </ul>
+                
+                <div class="section-title">⚠️ Weaknesses</div>
+                <ul class="features-list">
+                    <li class="feature-item">
+                        <span class="feature-icon neutral">⚠️</span>
+                        <span>Semi-automated only (requires manual oversight)</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon weakness">❌</span>
+                        <span>Limited to Zerodha users only</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon weakness">❌</span>
+                        <span>Restricted data sources and customization</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="pricing-section">
+                <div class="pricing-label">Price</div>
+                <div class="pricing-value">Free*</div>
+                <div style="font-size: 12px; color: #718096; margin-top: 4px;">*With Zerodha account</div>
+            </div>
+            
+            <div class="market-position">
+                Market Position: Gateway platform for Zerodha's large user base
+            </div>
+        </div>
+        
+        <div class="competitor-card tradetron">
+            <div class="competitor-header">
+                <div class="competitor-logo">Tradetron</div>
+                <div class="rating">⭐ 4.3/5</div>
+            </div>
+            <div class="tagline">Cloud-based algo trading powerhouse</div>
+            
+            <div class="screenshot-placeholder">
+                Tradetron Platform Interface<br>
+                <small>Strategy marketplace and execution</small>
+            </div>
+            
+            <div class="highlight-box">
+                <div class="highlight-title">🎯 Key Differentiator</div>
+                <div class="highlight-content">
+                    Cloud-based architecture with social trading marketplace and high-volume execution capabilities
+                </div>
+            </div>
+            
+            <div class="features-section">
+                <div class="section-title">✅ Strengths</div>
+                <ul class="features-list">
+                    <li class="feature-item">
+                        <span class="feature-icon strength">✓</span>
+                        <span>100% cloud-based (no installation required)</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon strength">✓</span>
+                        <span>Strategy marketplace for social trading</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon strength">✓</span>
+                        <span>100+ broker API connections</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon strength">✓</span>
+                        <span>High-volume capacity (175k+ daily trades)</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon strength">✓</span>
+                        <span>Distributed trading engine for reliability</span>
+                    </li>
+                </ul>
+                
+                <div class="section-title">⚠️ Weaknesses</div>
+                <ul class="features-list">
+                    <li class="feature-item">
+                        <span class="feature-icon neutral">⚠️</span>
+                        <span>Subscription-based pricing model</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon weakness">❌</span>
+                        <span>Complex for beginners</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="pricing-section">
+                <div class="pricing-label">Pricing Model</div>
+                <div class="pricing-value">Subscription</div>
+                <div style="font-size: 12px; color: #718096; margin-top: 4px;">Multiple tiers available</div>
+            </div>
+            
+            <div class="market-position">
+                Market Position: Enterprise-grade platform for serious algorithmic traders
+            </div>
+        </div>
+        
+        <div class="competitor-card quantiply">
+            <div class="competitor-header">
+                <div class="competitor-logo">Quantiply</div>
+                <div class="rating">⭐ 3.8/5</div>
+            </div>
+            <div class="tagline">Automated F&O trading specialist</div>
+            
+            <div class="screenshot-placeholder">
+                Quantiply Dashboard<br>
+                <small>Automated F&O execution interface</small>
+            </div>
+            
+            <div class="highlight-box">
+                <div class="highlight-title">🎯 Key Differentiator</div>
+                <div class="highlight-content">
+                    Fully automated index F&O trading with focus on speed and reliability
+                </div>
+            </div>
+            
+            <div class="features-section">
+                <div class="section-title">✅ Strengths</div>
+                <ul class="features-list">
+                    <li class="feature-item">
+                        <span class="feature-icon strength">✓</span>
+                        <span>Fully automated execution (no manual intervention)</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon strength">✓</span>
+                        <span>Fast and reliable order execution</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon strength">✓</span>
+                        <span>Scalable architecture for high-frequency trading</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon strength">✓</span>
+                        <span>Secure platform with robust risk management</span>
+                    </li>
+                </ul>
+                
+                <div class="section-title">⚠️ Weaknesses</div>
+                <ul class="features-list">
+                    <li class="feature-item">
+                        <span class="feature-icon weakness">❌</span>
+                        <span>No backtesting engine mentioned</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon neutral">⚠️</span>
+                        <span>May require technical knowledge for setup</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon weakness">❌</span>
+                        <span>Limited to index F&O strategies</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="pricing-section">
+                <div class="pricing-label">Pricing</div>
+                <div class="pricing-value">Custom</div>
+                <div style="font-size: 12px; color: #718096; margin-top: 4px;">Contact for pricing</div>
+            </div>
+            
+            <div class="market-position">
+                Market Position: Niche player focused on automated F&O execution
+            </div>
+        </div>
+    </div>
+    
+    <div class="comparison-summary">
+        <h2 class="summary-title">Market Analysis Summary</h2>
+        <div class="summary-grid">
+            <div class="summary-item">
+                <div class="summary-item-title">🏆 Market Leaders</div>
+                <div class="summary-content">
+                    AlgoTest and Tradetron lead with comprehensive features and strong user bases. Zerodha Streak dominates through ecosystem integration.
+                </div>
+            </div>
+            
+            <div class="summary-item">
+                <div class="summary-item-title">💡 Key Trends</div>
+                <div class="summary-content">
+                    Visual, no-code interfaces are essential. Options trading specialization is highly valued. Cloud-based solutions are preferred.
+                </div>
+            </div>
+            
+            <div class="summary-item">
+                <div class="summary-item-title">🎯 Market Gaps</div>
+                <div class="summary-content">
+                    Limited solutions for manual-to-algo transition. Lack of personalized learning paths. Missing AI-powered strategy suggestions.
+                </div>
+            </div>
+            
+            <div class="summary-item">
+                <div class="summary-item-title">🚀 Nubra's Opportunity</div>
+                <div class="summary-content">
+                    Focus on seamless transition experience with AI-powered pattern recognition and gradual automation capabilities.
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

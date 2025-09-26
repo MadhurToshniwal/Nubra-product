@@ -1,0 +1,181 @@
+<svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1440" height="900" fill="#F5F7FA"/>
+  
+  <!-- Header -->
+  <rect width="1440" height="64" fill="#FFFFFF"/>
+  <rect x="32" y="16" width="120" height="32" rx="4" fill="#E0E4E8"/>
+  <text x="92" y="36" font-family="Arial" font-size="16" fill="#333" text-anchor="middle">NUBRA</text>
+  
+  <!-- Navigation -->
+  <rect x="200" y="16" width="100" height="32" rx="16" fill="#F0F2F5"/>
+  <text x="250" y="36" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Dashboard</text>
+  
+  <rect x="320" y="16" width="100" height="32" rx="16" fill="#F0F2F5"/>
+  <text x="370" y="36" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Markets</text>
+  
+  <rect x="440" y="16" width="100" height="32" rx="16" fill="#F0F2F5"/>
+  <text x="490" y="36" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Orders</text>
+  
+  <rect x="560" y="16" width="140" height="32" rx="16" fill="#4A6FFF"/>
+  <text x="630" y="36" font-family="Arial" font-size="14" fill="#FFFFFF" text-anchor="middle">Strategy Converter</text>
+  
+  <!-- User Profile -->
+  <circle cx="1380" cy="32" r="20" fill="#E0E4E8"/>
+  
+  <!-- Main Content -->
+  <rect x="32" y="96" width="1376" height="64" rx="8" fill="#FFFFFF"/>
+  <text x="64" y="136" font-family="Arial" font-size="24" font-weight="bold" fill="#333">Strategy Converter</text>
+  <text x="1300" y="136" font-family="Arial" font-size="16" fill="#4A6FFF">Help</text>
+  
+  <!-- Tabs -->
+  <rect x="32" y="176" width="1376" height="48" rx="8" fill="#FFFFFF"/>
+  <text x="128" y="204" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Analysis</text>
+  <text x="288" y="204" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Visualization</text>
+  
+  <rect x="368" y="176" width="160" height="48" fill="#4A6FFF"/>
+  <text x="448" y="204" font-family="Arial" font-size="14" fill="#FFFFFF" text-anchor="middle">Refinement</text>
+  
+  <text x="608" y="204" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Hybrid Execution</text>
+  <text x="768" y="204" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Performance</text>
+  
+  <!-- Left Panel - Strategy Parameters -->
+  <rect x="32" y="240" width="672" height="628" rx="8" fill="#FFFFFF"/>
+  <text x="64" y="280" font-family="Arial" font-size="18" font-weight="bold" fill="#333">Strategy Parameters</text>
+  <text x="64" y="310" font-family="Arial" font-size="14" fill="#666">Fine-tune your strategy parameters for optimal performance</text>
+  
+  <!-- Parameter Groups -->
+  <rect x="64" y="340" width="608" height="48" rx="4" fill="#F0F2F5"/>
+  <text x="104" y="368" font-family="Arial" font-size="14" fill="#4A6FFF" text-anchor="middle">Entry</text>
+  <text x="224" y="368" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Exit</text>
+  <text x="344" y="368" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Position</text>
+  <text x="464" y="368" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Risk</text>
+  <text x="584" y="368" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Advanced</text>
+  
+  <!-- Entry Parameters -->
+  <rect x="64" y="408" width="608" height="440" rx="4" fill="#F8F9FA"/>
+  
+  <!-- Parameter 1 - RSI Period -->
+  <rect x="84" y="428" width="568" height="80" rx="8" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="104" y="458" font-family="Arial" font-size="16" font-weight="bold" fill="#333">RSI Period</text>
+  <text x="104" y="488" font-family="Arial" font-size="14" fill="#666">Number of periods used to calculate RSI</text>
+  
+  <rect x="400" y="448" width="232" height="40" rx="4" fill="#F0F2F5"/>
+  <rect x="400" y="448" width="116" height="40" rx="4" fill="#4A6FFF" fill-opacity="0.1"/>
+  <text x="458" y="472" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">14</text>
+  <text x="516" y="472" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">21</text>
+  <text x="574" y="472" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">28</text>
+  
+  <!-- Parameter 2 - RSI Threshold -->
+  <rect x="84" y="528" width="568" height="80" rx="8" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="104" y="558" font-family="Arial" font-size="16" font-weight="bold" fill="#333">RSI Threshold</text>
+  <text x="104" y="588" font-family="Arial" font-size="14" fill="#666">RSI level to trigger entry signal</text>
+  
+  <rect x="400" y="548" width="232" height="40" rx="4" fill="#F0F2F5"/>
+  <line x1="458" y1="548" x2="458" y2="588" stroke="#E0E4E8"/>
+  <line x1="516" y1="548" x2="516" y2="588" stroke="#E0E4E8"/>
+  <line x1="574" y1="548" x2="574" y2="588" stroke="#E0E4E8"/>
+  
+  <circle cx="516" cy="568" r="8" fill="#4A6FFF"/>
+  <text x="458" y="572" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">25</text>
+  <text x="516" y="572" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">30</text>
+  <text x="574" y="572" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">35</text>
+  
+  <!-- Parameter 3 - Consecutive Candles -->
+  <rect x="84" y="628" width="568" height="80" rx="8" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="104" y="658" font-family="Arial" font-size="16" font-weight="bold" fill="#333">Consecutive Red Candles</text>
+  <text x="104" y="688" font-family="Arial" font-size="14" fill="#666">Number of consecutive red candles to trigger entry</text>
+  
+  <rect x="400" y="648" width="232" height="40" rx="4" fill="#F0F2F5"/>
+  <text x="516" y="672" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">3</text>
+  <text x="460" y="672" font-family="Arial" font-size="14" fill="#666">-</text>
+  <text x="572" y="672" font-family="Arial" font-size="14" fill="#666">+</text>
+  
+  <!-- Reset/Save Buttons -->
+  <rect x="84" y="728" width="268" height="60" rx="8" fill="#F0F2F5"/>
+  <text x="218" y="764" font-family="Arial" font-size="16" fill="#333" text-anchor="middle">Reset to Default</text>
+  
+  <rect x="384" y="728" width="268" height="60" rx="8" fill="#4A6FFF"/>
+  <text x="518" y="764" font-family="Arial" font-size="16" fill="#FFFFFF" text-anchor="middle">Save Parameters</text>
+  
+  <!-- Right Panel - Backtest Results -->
+  <rect x="736" y="240" width="672" height="628" rx="8" fill="#FFFFFF"/>
+  <text x="768" y="280" font-family="Arial" font-size="18" font-weight="bold" fill="#333">Backtest Results</text>
+  <text x="768" y="310" font-family="Arial" font-size="14" fill="#666">Performance metrics based on historical data</text>
+  
+  <!-- Backtest Controls -->
+  <rect x="768" y="340" width="608" height="60" rx="4" fill="#F0F2F5"/>
+  <text x="800" y="375" font-family="Arial" font-size="14" fill="#333">Date Range:</text>
+  <rect x="880" y="350" width="180" height="40" rx="4" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="970" y="375" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Jan 1 - Jun 30, 2023</text>
+  
+  <text x="1080" y="375" font-family="Arial" font-size="14" fill="#333">Symbol:</text>
+  <rect x="1140" y="350" width="120" height="40" rx="4" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="1200" y="375" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">NIFTY</text>
+  
+  <rect x="1280" y="350" width="96" height="40" rx="20" fill="#4A6FFF"/>
+  <text x="1328" y="375" font-family="Arial" font-size="14" fill="#FFFFFF" text-anchor="middle">Run Test</text>
+  
+  <!-- Performance Metrics -->
+  <rect x="768" y="420" width="608" height="120" rx="4" fill="#F8F9FA"/>
+  
+  <!-- Metric 1 -->
+  <rect x="788" y="440" width="140" height="80" rx="4" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="858" y="470" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Net Profit</text>
+  <text x="858" y="500" font-family="Arial" font-size="18" font-weight="bold" fill="#4CAF50" text-anchor="middle">₹24,560</text>
+  
+  <!-- Metric 2 -->
+  <rect x="948" y="440" width="140" height="80" rx="4" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="1018" y="470" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Win Rate</text>
+  <text x="1018" y="500" font-family="Arial" font-size="18" font-weight="bold" fill="#4A6FFF" text-anchor="middle">68%</text>
+  
+  <!-- Metric 3 -->
+  <rect x="1108" y="440" width="140" height="80" rx="4" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="1178" y="470" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Profit Factor</text>
+  <text x="1178" y="500" font-family="Arial" font-size="18" font-weight="bold" fill="#4A6FFF" text-anchor="middle">2.3</text>
+  
+  <!-- Metric 4 -->
+  <rect x="1268" y="440" width="140" height="80" rx="4" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="1338" y="470" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Max Drawdown</text>
+  <text x="1338" y="500" font-family="Arial" font-size="18" font-weight="bold" fill="#F44336" text-anchor="middle">8.2%</text>
+  
+  <!-- Performance Chart -->
+  <rect x="768" y="560" width="608" height="240" rx="4" fill="#F8F9FA"/>
+  
+  <!-- Chart Title -->
+  <text x="788" y="590" font-family="Arial" font-size="16" font-weight="bold" fill="#333">Equity Curve</text>
+  
+  <!-- Chart Area -->
+  <rect x="788" y="600" width="568" height="180" rx="4" fill="#FFFFFF" stroke="#E0E4E8"/>
+  
+  <!-- X-Axis -->
+  <line x1="788" y1="760" x2="1356" y2="760" stroke="#E0E4E8" stroke-width="1"/>
+  <text x="808" y="780" font-family="Arial" font-size="12" fill="#666">Jan</text>
+  <text x="888" y="780" font-family="Arial" font-size="12" fill="#666">Feb</text>
+  <text x="968" y="780" font-family="Arial" font-size="12" fill="#666">Mar</text>
+  <text x="1048" y="780" font-family="Arial" font-size="12" fill="#666">Apr</text>
+  <text x="1128" y="780" font-family="Arial" font-size="12" fill="#666">May</text>
+  <text x="1208" y="780" font-family="Arial" font-size="12" fill="#666">Jun</text>
+  
+  <!-- Y-Axis -->
+  <line x1="788" y1="600" x2="788" y2="760" stroke="#E0E4E8" stroke-width="1"/>
+  <text x="768" y="610" font-family="Arial" font-size="12" fill="#666" text-anchor="end">30K</text>
+  <text x="768" y="650" font-family="Arial" font-size="12" fill="#666" text-anchor="end">20K</text>
+  <text x="768" y="690" font-family="Arial" font-size="12" fill="#666" text-anchor="end">10K</text>
+  <text x="768" y="730" font-family="Arial" font-size="12" fill="#666" text-anchor="end">0</text>
+  
+  <!-- Chart Line -->
+  <polyline points="788,730 828,725 868,735 908,720 948,710 988,715 1028,700 1068,680 1108,690 1148,670 1188,650 1228,640 1268,620 1308,610 1348,600" stroke="#4A6FFF" stroke-width="2" fill="none"/>
+  <path d="M788,730 L828,725 L868,735 L908,720 L948,710 L988,715 L1028,700 L1068,680 L1108,690 L1148,670 L1188,650 L1228,640 L1268,620 L1308,610 L1348,600 L1348,760 L788,760 Z" fill="#4A6FFF" fill-opacity="0.1"/>
+  
+  <!-- Optimization Suggestion -->
+  <rect x="768" y="820" width="608" height="48" rx="4" fill="#F0F2F5"/>
+  <text x="788" y="850" font-family="Arial" font-size="14" fill="#333">Suggestion: Increasing RSI period to 21 may improve win rate by approximately 5%.</text>
+  
+  <!-- Action Buttons -->
+  <rect x="788" y="868" width="240" height="48" rx="24" fill="#E0E4E8"/>
+  <text x="908" y="896" font-family="Arial" font-size="16" fill="#333" text-anchor="middle">Back to Visualization</text>
+  
+  <rect x="1048" y="868" width="328" height="48" rx="24" fill="#4A6FFF"/>
+  <text x="1212" y="896" font-family="Arial" font-size="16" fill="#FFFFFF" text-anchor="middle">Continue to Hybrid Execution</text>
+</svg>

@@ -1,0 +1,153 @@
+<svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1440" height="900" fill="#F5F7FA"/>
+  
+  <!-- Header -->
+  <rect width="1440" height="64" fill="#FFFFFF"/>
+  <rect x="32" y="16" width="120" height="32" rx="4" fill="#E0E4E8"/>
+  <text x="92" y="36" font-family="Arial" font-size="16" fill="#333" text-anchor="middle">NUBRA</text>
+  
+  <!-- Navigation -->
+  <rect x="200" y="16" width="100" height="32" rx="16" fill="#F0F2F5"/>
+  <text x="250" y="36" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Dashboard</text>
+  
+  <rect x="320" y="16" width="100" height="32" rx="16" fill="#F0F2F5"/>
+  <text x="370" y="36" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Markets</text>
+  
+  <rect x="440" y="16" width="100" height="32" rx="16" fill="#F0F2F5"/>
+  <text x="490" y="36" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Orders</text>
+  
+  <rect x="560" y="16" width="140" height="32" rx="16" fill="#4A6FFF"/>
+  <text x="630" y="36" font-family="Arial" font-size="14" fill="#FFFFFF" text-anchor="middle">Strategy Converter</text>
+  
+  <!-- User Profile -->
+  <circle cx="1380" cy="32" r="20" fill="#E0E4E8"/>
+  
+  <!-- Main Content -->
+  <rect x="32" y="96" width="1376" height="64" rx="8" fill="#FFFFFF"/>
+  <text x="64" y="136" font-family="Arial" font-size="24" font-weight="bold" fill="#333">Strategy Converter</text>
+  <text x="1300" y="136" font-family="Arial" font-size="16" fill="#4A6FFF">Help</text>
+  
+  <!-- Tabs -->
+  <rect x="32" y="176" width="1376" height="48" rx="8" fill="#FFFFFF"/>
+  <text x="128" y="204" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Analysis</text>
+  
+  <rect x="208" y="176" width="160" height="48" fill="#4A6FFF"/>
+  <text x="288" y="204" font-family="Arial" font-size="14" fill="#FFFFFF" text-anchor="middle">Visualization</text>
+  
+  <text x="448" y="204" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Refinement</text>
+  <text x="608" y="204" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Hybrid Execution</text>
+  <text x="768" y="204" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Performance</text>
+  
+  <!-- Left Panel - Rule Blocks -->
+  <rect x="32" y="240" width="672" height="628" rx="8" fill="#FFFFFF"/>
+  <text x="64" y="280" font-family="Arial" font-size="18" font-weight="bold" fill="#333">Strategy Rule Blocks</text>
+  <text x="64" y="310" font-family="Arial" font-size="14" fill="#666">Drag and drop blocks to create your strategy flow</text>
+  
+  <!-- Rule Categories -->
+  <rect x="64" y="340" width="608" height="48" rx="4" fill="#F0F2F5"/>
+  <text x="104" y="368" font-family="Arial" font-size="14" fill="#4A6FFF" text-anchor="middle">Entry</text>
+  <text x="224" y="368" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Exit</text>
+  <text x="344" y="368" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Position</text>
+  <text x="464" y="368" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Indicators</text>
+  <text x="584" y="368" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Conditions</text>
+  
+  <!-- Entry Rule Blocks -->
+  <rect x="64" y="408" width="608" height="440" rx="4" fill="#F8F9FA"/>
+  
+  <!-- Rule Block 1 -->
+  <rect x="84" y="428" width="568" height="80" rx="8" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <rect x="84" y="428" width="8" height="80" rx="4" fill="#4CAF50"/>
+  <text x="104" y="458" font-family="Arial" font-size="16" font-weight="bold" fill="#333">RSI Oversold Entry</text>
+  <text x="104" y="488" font-family="Arial" font-size="14" fill="#666">When RSI(14) crosses below 30, enter a long position</text>
+  <circle cx="632" cy="468" r="12" fill="#F0F2F5"/>
+  <text x="632" y="472" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">+</text>
+  
+  <!-- Rule Block 2 -->
+  <rect x="84" y="528" width="568" height="80" rx="8" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <rect x="84" y="528" width="8" height="80" rx="4" fill="#4CAF50"/>
+  <text x="104" y="558" font-family="Arial" font-size="16" font-weight="bold" fill="#333">Consecutive Red Candles</text>
+  <text x="104" y="588" font-family="Arial" font-size="14" fill="#666">After 3 consecutive red candles, enter a long position</text>
+  <circle cx="632" cy="568" r="12" fill="#F0F2F5"/>
+  <text x="632" y="572" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">+</text>
+  
+  <!-- Rule Block 3 -->
+  <rect x="84" y="628" width="568" height="80" rx="8" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <rect x="84" y="628" width="8" height="80" rx="4" fill="#4CAF50"/>
+  <text x="104" y="658" font-family="Arial" font-size="16" font-weight="bold" fill="#333">Morning Opening Range Breakout</text>
+  <text x="104" y="688" font-family="Arial" font-size="14" fill="#666">When price breaks above first 30-min high, enter a long position</text>
+  <circle cx="632" cy="668" r="12" fill="#F0F2F5"/>
+  <text x="632" y="672" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">+</text>
+  
+  <!-- Add New Block Button -->
+  <rect x="84" y="728" width="568" height="60" rx="8" fill="#F0F2F5" stroke-dasharray="4 4" stroke="#A0A8B0"/>
+  <text x="368" y="764" font-family="Arial" font-size="16" fill="#666" text-anchor="middle">+ Add New Rule Block</text>
+  
+  <!-- Right Panel - Strategy Flow -->
+  <rect x="736" y="240" width="672" height="628" rx="8" fill="#FFFFFF"/>
+  <text x="768" y="280" font-family="Arial" font-size="18" font-weight="bold" fill="#333">Strategy Flow Visualization</text>
+  <text x="768" y="310" font-family="Arial" font-size="14" fill="#666">Visual representation of your trading algorithm</text>
+  
+  <!-- Strategy Flow Diagram -->
+  <rect x="768" y="340" width="608" height="440" rx="4" fill="#F8F9FA"/>
+  
+  <!-- Start Node -->
+  <circle cx="1072" cy="380" r="30" fill="#E0E4E8"/>
+  <text x="1072" y="385" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Start</text>
+  
+  <!-- Connector Line -->
+  <line x1="1072" y1="410" x2="1072" y2="450" stroke="#A0A8B0" stroke-width="2"/>
+  <polygon points="1072,450 1067,440 1077,440" fill="#A0A8B0"/>
+  
+  <!-- Entry Condition Node -->
+  <rect x="972" y="450" width="200" height="60" rx="8" fill="#FFFFFF" stroke="#4CAF50" stroke-width="2"/>
+  <text x="1072" y="485" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Entry Conditions Met?</text>
+  
+  <!-- Connector Lines -->
+  <line x1="972" y1="480" x2="932" y2="480" stroke="#A0A8B0" stroke-width="2"/>
+  <polygon points="932,480 942,475 942,485" fill="#A0A8B0"/>
+  <text x="952" y="470" font-family="Arial" font-size="12" fill="#666">No</text>
+  
+  <line x1="1072" y1="510" x2="1072" y2="550" stroke="#A0A8B0" stroke-width="2"/>
+  <polygon points="1072,550 1067,540 1077,540" fill="#A0A8B0"/>
+  <text x="1082" y="530" font-family="Arial" font-size="12" fill="#666">Yes</text>
+  
+  <!-- Position Sizing Node -->
+  <rect x="972" y="550" width="200" height="60" rx="8" fill="#FFFFFF" stroke="#FF9800" stroke-width="2"/>
+  <text x="1072" y="585" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Calculate Position Size</text>
+  
+  <!-- Connector Line -->
+  <line x1="1072" y1="610" x2="1072" y2="650" stroke="#A0A8B0" stroke-width="2"/>
+  <polygon points="1072,650 1067,640 1077,640" fill="#A0A8B0"/>
+  
+  <!-- Execute Entry Node -->
+  <rect x="972" y="650" width="200" height="60" rx="8" fill="#FFFFFF" stroke="#4A6FFF" stroke-width="2"/>
+  <text x="1072" y="685" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Execute Entry Order</text>
+  
+  <!-- Monitor Loop -->
+  <line x1="1172" y1="680" x2="1212" y2="680" stroke="#A0A8B0" stroke-width="2"/>
+  <line x1="1212" y1="680" x2="1212" y2="480" stroke="#A0A8B0" stroke-width="2"/>
+  <line x1="1212" y1="480" x2="1172" y2="480" stroke="#A0A8B0" stroke-width="2"/>
+  <polygon points="1172,480 1182,475 1182,485" fill="#A0A8B0"/>
+  <text x="1232" y="580" font-family="Arial" font-size="12" fill="#666">Monitor for Exit</text>
+  
+  <!-- Wait Loop -->
+  <rect x="832" y="450" width="100" height="60" rx="8" fill="#FFFFFF" stroke="#A0A8B0" stroke-width="2"/>
+  <text x="882" y="485" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Wait</text>
+  
+  <line x1="832" y1="480" x2="792" y2="480" stroke="#A0A8B0" stroke-width="2"/>
+  <line x1="792" y1="480" x2="792" y2="380" stroke="#A0A8B0" stroke-width="2"/>
+  <line x1="792" y1="380" x2="1042" y2="380" stroke="#A0A8B0" stroke-width="2"/>
+  <polygon points="1042,380 1032,375 1032,385" fill="#A0A8B0"/>
+  
+  <!-- Natural Language Description -->
+  <rect x="768" y="800" width="608" height="48" rx="4" fill="#F0F2F5"/>
+  <text x="788" y="830" font-family="Arial" font-size="14" fill="#333">"When RSI falls below 30 or after 3 consecutive red candles, enter a long position with standard position sizing."</text>
+  
+  <!-- Action Buttons -->
+  <rect x="788" y="868" width="240" height="48" rx="24" fill="#E0E4E8"/>
+  <text x="908" y="896" font-family="Arial" font-size="16" fill="#333" text-anchor="middle">Back to Analysis</text>
+  
+  <rect x="1048" y="868" width="328" height="48" rx="24" fill="#4A6FFF"/>
+  <text x="1212" y="896" font-family="Arial" font-size="16" fill="#FFFFFF" text-anchor="middle">Continue to Refinement</text>
+</svg>

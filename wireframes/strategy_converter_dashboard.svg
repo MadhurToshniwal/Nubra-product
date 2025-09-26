@@ -1,0 +1,153 @@
+<svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1440" height="900" fill="#F5F7FA"/>
+  
+  <!-- Header -->
+  <rect width="1440" height="64" fill="#FFFFFF"/>
+  <rect x="32" y="16" width="120" height="32" rx="4" fill="#E0E4E8"/>
+  <text x="92" y="36" font-family="Arial" font-size="16" fill="#333" text-anchor="middle">NUBRA</text>
+  
+  <!-- Navigation -->
+  <rect x="200" y="16" width="100" height="32" rx="16" fill="#F0F2F5"/>
+  <text x="250" y="36" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Dashboard</text>
+  
+  <rect x="320" y="16" width="100" height="32" rx="16" fill="#F0F2F5"/>
+  <text x="370" y="36" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Markets</text>
+  
+  <rect x="440" y="16" width="100" height="32" rx="16" fill="#F0F2F5"/>
+  <text x="490" y="36" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Orders</text>
+  
+  <rect x="560" y="16" width="140" height="32" rx="16" fill="#4A6FFF"/>
+  <text x="630" y="36" font-family="Arial" font-size="14" fill="#FFFFFF" text-anchor="middle">Strategy Converter</text>
+  
+  <!-- User Profile -->
+  <circle cx="1380" cy="32" r="20" fill="#E0E4E8"/>
+  
+  <!-- Main Content -->
+  <rect x="32" y="96" width="1376" height="64" rx="8" fill="#FFFFFF"/>
+  <text x="64" y="136" font-family="Arial" font-size="24" font-weight="bold" fill="#333">Strategy Converter</text>
+  <text x="1300" y="136" font-family="Arial" font-size="16" fill="#4A6FFF">Help</text>
+  
+  <!-- Tabs -->
+  <rect x="32" y="176" width="1376" height="48" rx="8" fill="#FFFFFF"/>
+  <rect x="48" y="176" width="160" height="48" fill="#4A6FFF"/>
+  <text x="128" y="204" font-family="Arial" font-size="14" fill="#FFFFFF" text-anchor="middle">Analysis</text>
+  
+  <text x="288" y="204" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Visualization</text>
+  <text x="448" y="204" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Refinement</text>
+  <text x="608" y="204" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Hybrid Execution</text>
+  <text x="768" y="204" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Performance</text>
+  
+  <!-- Left Panel - Trading History -->
+  <rect x="32" y="240" width="672" height="628" rx="8" fill="#FFFFFF"/>
+  <text x="64" y="280" font-family="Arial" font-size="18" font-weight="bold" fill="#333">Trading Pattern Analysis</text>
+  
+  <!-- Filter Controls -->
+  <rect x="64" y="300" width="608" height="48" rx="4" fill="#F0F2F5"/>
+  <text x="88" y="328" font-family="Arial" font-size="14" fill="#666">Time Period:</text>
+  <rect x="180" y="308" width="120" height="32" rx="4" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="240" y="328" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Last 30 Days</text>
+  
+  <text x="320" y="328" font-family="Arial" font-size="14" fill="#666">Instruments:</text>
+  <rect x="412" y="308" width="120" height="32" rx="4" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="472" y="328" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">All</text>
+  
+  <!-- Trading History Table -->
+  <rect x="64" y="364" width="608" height="40" fill="#F0F2F5"/>
+  <text x="88" y="388" font-family="Arial" font-size="14" font-weight="bold" fill="#333">Date</text>
+  <text x="200" y="388" font-family="Arial" font-size="14" font-weight="bold" fill="#333">Instrument</text>
+  <text x="320" y="388" font-family="Arial" font-size="14" font-weight="bold" fill="#333">Action</text>
+  <text x="400" y="388" font-family="Arial" font-size="14" font-weight="bold" fill="#333">Price</text>
+  <text x="480" y="388" font-family="Arial" font-size="14" font-weight="bold" fill="#333">Quantity</text>
+  <text x="580" y="388" font-family="Arial" font-size="14" font-weight="bold" fill="#333">P&amp;L</text>
+  
+  <!-- Table Rows -->
+  <rect x="64" y="404" width="608" height="40" fill="#FFFFFF"/>
+  <text x="88" y="428" font-family="Arial" font-size="14" fill="#333">2023-09-25</text>
+  <text x="200" y="428" font-family="Arial" font-size="14" fill="#333">NIFTY 19000 CE</text>
+  <text x="320" y="428" font-family="Arial" font-size="14" fill="#4CAF50">BUY</text>
+  <text x="400" y="428" font-family="Arial" font-size="14" fill="#333">150.25</text>
+  <text x="480" y="428" font-family="Arial" font-size="14" fill="#333">50</text>
+  <text x="580" y="428" font-family="Arial" font-size="14" fill="#4CAF50">+2,500</text>
+  
+  <rect x="64" y="444" width="608" height="40" fill="#F8F9FA"/>
+  <text x="88" y="468" font-family="Arial" font-size="14" fill="#333">2023-09-24</text>
+  <text x="200" y="468" font-family="Arial" font-size="14" fill="#333">BANKNIFTY 44000 PE</text>
+  <text x="320" y="468" font-family="Arial" font-size="14" fill="#F44336">SELL</text>
+  <text x="400" y="468" font-family="Arial" font-size="14" fill="#333">220.50</text>
+  <text x="480" y="468" font-family="Arial" font-size="14" fill="#333">25</text>
+  <text x="580" y="468" font-family="Arial" font-size="14" fill="#F44336">-1,200</text>
+  
+  <rect x="64" y="484" width="608" height="40" fill="#FFFFFF"/>
+  <text x="88" y="508" font-family="Arial" font-size="14" fill="#333">2023-09-23</text>
+  <text x="200" y="508" font-family="Arial" font-size="14" fill="#333">RELIANCE</text>
+  <text x="320" y="508" font-family="Arial" font-size="14" fill="#4CAF50">BUY</text>
+  <text x="400" y="508" font-family="Arial" font-size="14" fill="#333">2450.75</text>
+  <text x="480" y="508" font-family="Arial" font-size="14" fill="#333">10</text>
+  <text x="580" y="508" font-family="Arial" font-size="14" fill="#4CAF50">+3,200</text>
+  
+  <!-- Pattern Insights Section -->
+  <text x="64" y="560" font-family="Arial" font-size="18" font-weight="bold" fill="#333">Detected Patterns</text>
+  
+  <!-- Pattern Cards -->
+  <rect x="64" y="580" width="290" height="120" rx="8" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="84" y="610" font-family="Arial" font-size="16" font-weight="bold" fill="#333">Entry Conditions</text>
+  <text x="84" y="640" font-family="Arial" font-size="14" fill="#666">• Buy on RSI below 30</text>
+  <text x="84" y="670" font-family="Arial" font-size="14" fill="#666">• Buy after 3 consecutive red candles</text>
+  
+  <rect x="382" y="580" width="290" height="120" rx="8" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="402" y="610" font-family="Arial" font-size="16" font-weight="bold" fill="#333">Exit Conditions</text>
+  <text x="402" y="640" font-family="Arial" font-size="14" fill="#666">• Take profit at 5-8% gain</text>
+  <text x="402" y="670" font-family="Arial" font-size="14" fill="#666">• Stop loss at 3% below entry</text>
+  
+  <rect x="64" y="720" width="290" height="120" rx="8" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="84" y="750" font-family="Arial" font-size="16" font-weight="bold" fill="#333">Position Sizing</text>
+  <text x="84" y="780" font-family="Arial" font-size="14" fill="#666">• Consistent lot size for options</text>
+  <text x="84" y="810" font-family="Arial" font-size="14" fill="#666">• Varies by instrument volatility</text>
+  
+  <rect x="382" y="720" width="290" height="120" rx="8" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="402" y="750" font-family="Arial" font-size="16" font-weight="bold" fill="#333">Timing Patterns</text>
+  <text x="402" y="780" font-family="Arial" font-size="14" fill="#666">• Most entries between 9:30-10:30 AM</text>
+  <text x="402" y="810" font-family="Arial" font-size="14" fill="#666">• Exits typically before 3:00 PM</text>
+  
+  <!-- Right Panel - Pattern Visualization -->
+  <rect x="736" y="240" width="672" height="628" rx="8" fill="#FFFFFF"/>
+  <text x="768" y="280" font-family="Arial" font-size="18" font-weight="bold" fill="#333">Strategy Insights</text>
+  
+  <!-- Strategy Summary -->
+  <rect x="768" y="300" width="608" height="100" rx="8" fill="#F0F2F5"/>
+  <text x="788" y="330" font-family="Arial" font-size="16" font-weight="bold" fill="#333">Your Trading Style</text>
+  <text x="788" y="360" font-family="Arial" font-size="14" fill="#666">Based on your trading history, you appear to follow a momentum-based strategy with a focus on technical indicators. You tend to enter positions after significant price movements and exit with defined profit targets.</text>
+  
+  <!-- Performance Metrics -->
+  <rect x="768" y="420" width="290" height="160" rx="8" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="788" y="450" font-family="Arial" font-size="16" font-weight="bold" fill="#333">Performance Metrics</text>
+  <text x="788" y="480" font-family="Arial" font-size="14" fill="#666">Win Rate:</text>
+  <text x="900" y="480" font-family="Arial" font-size="14" fill="#333">62%</text>
+  <text x="788" y="510" font-family="Arial" font-size="14" fill="#666">Avg. Profit:</text>
+  <text x="900" y="510" font-family="Arial" font-size="14" fill="#4CAF50">₹2,850</text>
+  <text x="788" y="540" font-family="Arial" font-size="14" fill="#666">Avg. Loss:</text>
+  <text x="900" y="540" font-family="Arial" font-size="14" fill="#F44336">₹1,400</text>
+  <text x="788" y="570" font-family="Arial" font-size="14" fill="#666">Risk-Reward:</text>
+  <text x="900" y="570" font-family="Arial" font-size="14" fill="#333">1:2.04</text>
+  
+  <!-- Emotional Patterns -->
+  <rect x="1086" y="420" width="290" height="160" rx="8" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="1106" y="450" font-family="Arial" font-size="16" font-weight="bold" fill="#333">Emotional Patterns</text>
+  <text x="1106" y="480" font-family="Arial" font-size="14" fill="#666">• Tendency to exit winners early</text>
+  <text x="1106" y="510" font-family="Arial" font-size="14" fill="#666">• Holding losing positions too long</text>
+  <text x="1106" y="540" font-family="Arial" font-size="14" fill="#666">• Overtrading during volatile periods</text>
+  <text x="1106" y="570" font-family="Arial" font-size="14" fill="#666">• Inconsistent position sizing</text>
+  
+  <!-- Automation Potential -->
+  <rect x="768" y="600" width="608" height="120" rx="8" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="788" y="630" font-family="Arial" font-size="16" font-weight="bold" fill="#333">Automation Potential</text>
+  <text x="788" y="660" font-family="Arial" font-size="14" fill="#666">Your trading patterns show high potential for automation, with clear entry and exit rules. Automating your strategy could improve consistency and eliminate emotional biases.</text>
+  
+  <!-- Action Buttons -->
+  <rect x="788" y="700" width="240" height="48" rx="24" fill="#E0E4E8"/>
+  <text x="908" y="728" font-family="Arial" font-size="16" fill="#333" text-anchor="middle">Save Analysis</text>
+  
+  <rect x="1048" y="700" width="328" height="48" rx="24" fill="#4A6FFF"/>
+  <text x="1212" y="728" font-family="Arial" font-size="16" fill="#FFFFFF" text-anchor="middle">Continue to Visualization</text>
+</svg>

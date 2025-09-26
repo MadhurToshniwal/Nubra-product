@@ -1,0 +1,155 @@
+<svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1440" height="900" fill="#F5F7FA"/>
+  
+  <!-- Header -->
+  <rect width="1440" height="64" fill="#FFFFFF"/>
+  <rect x="32" y="16" width="120" height="32" rx="4" fill="#E0E4E8"/>
+  <text x="92" y="36" font-family="Arial" font-size="16" fill="#333" text-anchor="middle">NUBRA</text>
+  
+  <!-- Navigation -->
+  <rect x="200" y="16" width="100" height="32" rx="16" fill="#F0F2F5"/>
+  <text x="250" y="36" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Dashboard</text>
+  
+  <rect x="320" y="16" width="100" height="32" rx="16" fill="#F0F2F5"/>
+  <text x="370" y="36" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Markets</text>
+  
+  <rect x="440" y="16" width="100" height="32" rx="16" fill="#F0F2F5"/>
+  <text x="490" y="36" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Orders</text>
+  
+  <rect x="560" y="16" width="140" height="32" rx="16" fill="#4A6FFF"/>
+  <text x="630" y="36" font-family="Arial" font-size="14" fill="#FFFFFF" text-anchor="middle">Strategy Converter</text>
+  
+  <!-- User Profile -->
+  <circle cx="1380" cy="32" r="20" fill="#E0E4E8"/>
+  
+  <!-- Main Content -->
+  <rect x="32" y="96" width="1376" height="64" rx="8" fill="#FFFFFF"/>
+  <text x="64" y="136" font-family="Arial" font-size="24" font-weight="bold" fill="#333">Strategy Converter</text>
+  <text x="1300" y="136" font-family="Arial" font-size="16" fill="#4A6FFF">Help</text>
+  
+  <!-- Tabs -->
+  <rect x="32" y="176" width="1376" height="48" rx="8" fill="#FFFFFF"/>
+  <text x="128" y="204" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Analysis</text>
+  <text x="288" y="204" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Visualization</text>
+  <text x="448" y="204" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Refinement</text>
+  <text x="608" y="204" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Hybrid Execution</text>
+  
+  <rect x="688" y="176" width="160" height="48" fill="#4A6FFF"/>
+  <text x="768" y="204" font-family="Arial" font-size="14" fill="#FFFFFF" text-anchor="middle">Performance</text>
+  
+  <!-- Performance Dashboard -->
+  <rect x="32" y="240" width="1376" height="628" rx="8" fill="#FFFFFF"/>
+  <text x="64" y="280" font-family="Arial" font-size="18" font-weight="bold" fill="#333">Strategy Performance Dashboard</text>
+  <text x="64" y="310" font-family="Arial" font-size="14" fill="#666">Track and analyze your strategy's performance over time</text>
+  
+  <!-- Time Period Selector -->
+  <rect x="1064" y="264" width="320" height="40" rx="4" fill="#F0F2F5"/>
+  <text x="1104" y="288" font-family="Arial" font-size="14" fill="#4A6FFF" text-anchor="middle">1W</text>
+  <text x="1164" y="288" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">1M</text>
+  <text x="1224" y="288" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">3M</text>
+  <text x="1284" y="288" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">6M</text>
+  <text x="1344" y="288" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">1Y</text>
+  
+  <!-- Performance Metrics -->
+  <rect x="64" y="340" width="1312" height="120" rx="4" fill="#F8F9FA"/>
+  
+  <!-- Metric 1 -->
+  <rect x="84" y="360" width="200" height="80" rx="4" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="184" y="390" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Total P&amp;L</text>
+  <text x="184" y="420" font-family="Arial" font-size="18" font-weight="bold" fill="#4CAF50" text-anchor="middle">₹38,750</text>
+  
+  <!-- Metric 2 -->
+  <rect x="304" y="360" width="200" height="80" rx="4" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="404" y="390" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Win Rate</text>
+  <text x="404" y="420" font-family="Arial" font-size="18" font-weight="bold" fill="#4A6FFF" text-anchor="middle">72%</text>
+  
+  <!-- Metric 3 -->
+  <rect x="524" y="360" width="200" height="80" rx="4" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="624" y="390" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Profit Factor</text>
+  <text x="624" y="420" font-family="Arial" font-size="18" font-weight="bold" fill="#4A6FFF" text-anchor="middle">2.8</text>
+  
+  <!-- Metric 4 -->
+  <rect x="744" y="360" width="200" height="80" rx="4" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="844" y="390" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Max Drawdown</text>
+  <text x="844" y="420" font-family="Arial" font-size="18" font-weight="bold" fill="#F44336" text-anchor="middle">6.5%</text>
+  
+  <!-- Metric 5 -->
+  <rect x="964" y="360" width="200" height="80" rx="4" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="1064" y="390" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Sharpe Ratio</text>
+  <text x="1064" y="420" font-family="Arial" font-size="18" font-weight="bold" fill="#4A6FFF" text-anchor="middle">1.85</text>
+  
+  <!-- Metric 6 -->
+  <rect x="1184" y="360" width="200" height="80" rx="4" fill="#FFFFFF" stroke="#E0E4E8"/>
+  <text x="1284" y="390" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Total Trades</text>
+  <text x="1284" y="420" font-family="Arial" font-size="18" font-weight="bold" fill="#333" text-anchor="middle">25</text>
+  
+  <!-- Performance Charts -->
+  <rect x="64" y="480" width="640" height="320" rx="4" fill="#F8F9FA"/>
+  
+  <!-- Equity Curve Chart -->
+  <text x="84" y="510" font-family="Arial" font-size="16" font-weight="bold" fill="#333">Equity Curve</text>
+  <rect x="84" y="520" width="600" height="260" rx="4" fill="#FFFFFF" stroke="#E0E4E8"/>
+  
+  <!-- X-Axis -->
+  <line x1="84" y1="760" x2="684" y2="760" stroke="#E0E4E8" stroke-width="1"/>
+  <text x="124" y="780" font-family="Arial" font-size="12" fill="#666">Mon</text>
+  <text x="224" y="780" font-family="Arial" font-size="12" fill="#666">Tue</text>
+  <text x="324" y="780" font-family="Arial" font-size="12" fill="#666">Wed</text>
+  <text x="424" y="780" font-family="Arial" font-size="12" fill="#666">Thu</text>
+  <text x="524" y="780" font-family="Arial" font-size="12" fill="#666">Fri</text>
+  <text x="624" y="780" font-family="Arial" font-size="12" fill="#666">Sat</text>
+  
+  <!-- Y-Axis -->
+  <line x1="84" y1="520" x2="84" y2="760" stroke="#E0E4E8" stroke-width="1"/>
+  <text x="64" y="530" font-family="Arial" font-size="12" fill="#666" text-anchor="end">40K</text>
+  <text x="64" y="590" font-family="Arial" font-size="12" fill="#666" text-anchor="end">30K</text>
+  <text x="64" y="650" font-family="Arial" font-size="12" fill="#666" text-anchor="end">20K</text>
+  <text x="64" y="710" font-family="Arial" font-size="12" fill="#666" text-anchor="end">10K</text>
+  <text x="64" y="760" font-family="Arial" font-size="12" fill="#666" text-anchor="end">0</text>
+  
+  <!-- Chart Line -->
+  <polyline points="84,760 124,750 164,740 204,730 244,745 284,735 324,720 364,700 404,680 444,660 484,640 524,620 564,600 604,580 644,550 684,530" stroke="#4A6FFF" stroke-width="2" fill="none"/>
+  <path d="M84,760 L124,750 L164,740 L204,730 L244,745 L284,735 L324,720 L364,700 L404,680 L444,660 L484,640 L524,620 L564,600 L604,580 L644,550 L684,530 L684,760 L84,760 Z" fill="#4A6FFF" fill-opacity="0.1"/>
+  
+  <!-- Trade Distribution Chart -->
+  <rect x="736" y="480" width="640" height="320" rx="4" fill="#F8F9FA"/>
+  <text x="756" y="510" font-family="Arial" font-size="16" font-weight="bold" fill="#333">Trade Distribution</text>
+  <rect x="756" y="520" width="600" height="260" rx="4" fill="#FFFFFF" stroke="#E0E4E8"/>
+  
+  <!-- Winning Trades Bar -->
+  <rect x="836" y="560" width="120" height="160" rx="4" fill="#4CAF50" fill-opacity="0.8"/>
+  <text x="896" y="740" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Winning</text>
+  <text x="896" y="550" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">18</text>
+  
+  <!-- Losing Trades Bar -->
+  <rect x="996" y="640" width="120" height="80" rx="4" fill="#F44336" fill-opacity="0.8"/>
+  <text x="1056" y="740" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Losing</text>
+  <text x="1056" y="630" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">7</text>
+  
+  <!-- Breakeven Trades Bar -->
+  <rect x="1156" y="700" width="120" height="20" rx="4" fill="#FFC107" fill-opacity="0.8"/>
+  <text x="1216" y="740" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">Breakeven</text>
+  <text x="1216" y="690" font-family="Arial" font-size="14" fill="#333" text-anchor="middle">0</text>
+  
+  <!-- Recent Trades -->
+  <rect x="64" y="820" width="1312" height="48" rx="4" fill="#F0F2F5"/>
+  <text x="84" y="850" font-family="Arial" font-size="16" font-weight="bold" fill="#333">Recent Trades</text>
+  <text x="1300" y="850" font-family="Arial" font-size="14" fill="#4A6FFF">View All</text>
+  
+  <!-- Action Buttons -->
+  <rect x="64" y="868" width="240" height="48" rx="24" fill="#E0E4E8"/>
+  <text x="184" y="896" font-family="Arial" font-size="16" fill="#333" text-anchor="middle">Back to Hybrid Execution</text>
+  
+  <rect x="324" y="868" width="240" height="48" rx="24" fill="#4A6FFF"/>
+  <text x="444" y="896" font-family="Arial" font-size="16" fill="#FFFFFF" text-anchor="middle">Export Report</text>
+  
+  <rect x="584" y="868" width="240" height="48" rx="24" fill="#4A6FFF"/>
+  <text x="704" y="896" font-family="Arial" font-size="16" fill="#FFFFFF" text-anchor="middle">Share Strategy</text>
+  
+  <rect x="844" y="868" width="240" height="48" rx="24" fill="#4A6FFF"/>
+  <text x="964" y="896" font-family="Arial" font-size="16" fill="#FFFFFF" text-anchor="middle">Publish to Marketplace</text>
+  
+  <rect x="1104" y="868" width="272" height="48" rx="24" fill="#4CAF50"/>
+  <text x="1240" y="896" font-family="Arial" font-size="16" fill="#FFFFFF" text-anchor="middle">Fully Automate Strategy</text>
+</svg>

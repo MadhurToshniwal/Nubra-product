@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nubra Current Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f1419;
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            background: #1a1e23;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2d3748;
+            position: relative;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #00d4aa;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo::before {
+            content: "📊";
+            font-size: 20px;
+        }
+        
+        .market-ticker {
+            display: flex;
+            gap: 24px;
+            font-size: 14px;
+        }
+        
+        .ticker-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .ticker-name {
+            font-size: 12px;
+            color: #8b949e;
+            margin-bottom: 2px;
+        }
+        
+        .ticker-value {
+            font-weight: 600;
+        }
+        
+        .header-center {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 32px;
+        }
+        
+        .search-bar {
+            width: 100%;
+            background: #2d3748;
+            border: 1px solid #4a5568;
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: white;
+            font-size: 14px;
+        }
+        
+        .search-bar::placeholder {
+            color: #8b949e;
+        }
+        
+        .header-right {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .nav-item {
+            padding: 10px 16px;
+            background: transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            color: #e6edf3;
+        }
+        
+        .nav-item.active {
+            background: #00d4aa;
+            color: #0f1419;
+        }
+        
+        .nav-item:hover:not(.active) {
+            background: #2d3748;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: #00d4aa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0f1419;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .main-content {
+            display: flex;
+            height: calc(100vh - 70px);
+        }
+        
+        .sidebar {
+            width: 300px;
+            background: #1a1e23;
+            border-right: 1px solid #2d3748;
+            padding: 16px;
+        }
+        
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .watchlist-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #e6edf3;
+        }
+        
+        .watchlist-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .action-btn {
+            background: #2d3748;
+            border: none;
+            color: #8b949e;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .watchlist-search {
+            width: 100%;
+            background: #2d3748;
+            border: 1px solid #4a5568;
+            border-radius: 6px;
+            padding: 10px 12px;
+            color: white;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+        
+        .watchlist-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #2d3748;
+            cursor: pointer;
+        }
+        
+        .watchlist-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            margin: 0 -8px;
+            padding-left: 8px;
+            padding-right: 8px;
+        }
+        
+        .stock-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stock-symbol {
+            font-weight: 600;
+            color: #e6edf3;
+            font-size: 14px;
+        }
+        
+        .stock-exchange {
+            font-size: 12px;
+            color: #8b949e;
+        }
+        
+        .stock-price {
+            text-align: right;
+        }
+        
+        .price-value {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .price-change {
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .main-trading-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #0f1419;
+        }
+        
+        .trading-header {
+            background: #1a1e23;
+            padding: 16px 24px;
+            border-bottom: 1px solid #2d3748;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .stock-info-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .stock-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #e6edf3;
+        }
+        
+        .stock-details {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            font-size: 14px;
+            color: #8b949e;
+        }
+        
+        .stock-price-large {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .trading-controls {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .buy-btn {
+            background: #238636;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .sell-btn {
+            background: #da3633;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .chart-area {
+            flex: 1;
+            display: flex;
+        }
+        
+        .chart-main {
+            flex: 1;
+            padding: 16px;
+            background: #0f1419;
+        }
+        
+        .chart-tabs {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .chart-tab {
+            padding: 8px 16px;
+            background: transparent;
+            border: none;
+            color: #8b949e;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .chart-tab.active {
+            color: #00d4aa;
+            background: rgba(0, 212, 170, 0.1);
+        }
+        
+        .chart-container {
+            background: #1a1e23;
+            border-radius: 8px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8b949e;
+            font-size: 16px;
+            border: 1px solid #2d3748;
+            position: relative;
+        }
+        
+        .chart-overlay {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+        
+        .chart-sidebar {
+            width: 280px;
+            background: #1a1e23;
+            border-left: 1px solid #2d3748;
+            padding: 16px;
+        }
+        
+        .market-data {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #2d3748;
+            border-radius: 4px;
+        }
+        
+        .data-label {
+            font-size: 14px;
+            color: #a0aec0;
+        }
+        
+        .data-value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .positive { color: #48bb78; }
+        .negative { color: #f56565; }
+        
+        .option-chain {
+            background: #1a2332;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #2d3748;
+        }
+        
+        .option-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+        
+        .option-table th {
+            background: #2d3748;
+            padding: 12px 8px;
+            font-size: 12px;
+            color: #a0aec0;
+            text-align: center;
+            border-bottom: 1px solid #4a5568;
+        }
+        
+        .option-table td {
+            padding: 8px;
+            text-align: center;
+            font-size: 14px;
+            border-bottom: 1px solid #2d3748;
+        }
+        
+        .strike-price {
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+        
+        .bottom-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .widget {
+            background: #1a2332;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #2d3748;
+        }
+        
+        .widget-title {
+            font-size: 16px;
+            margin-bottom: 16px;
+            color: #e2e8f0;
+        }
+        
+        .trade-list {
+            list-style: none;
+        }
+        
+        .trade-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #2d3748;
+            font-size: 14px;
+        }
+        
+        .problems {
+            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 24px;
+        }
+        
+        .problems h3 {
+            color: #f56565;
+            margin-bottom: 12px;
+        }
+        
+        .problems ul {
+            color: #feb2b2;
+            margin-left: 20px;
+        }
+        
+        .problems li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <div class="logo">Nubra</div>
+            <div class="market-ticker">
+                <div class="ticker-item">
+                    <div class="ticker-name">BANKNIFTY</div>
+                    <div class="ticker-value negative">54,389.35 (-1.07%) 586.85</div>
+                </div>
+                <div class="ticker-item">
+                    <div class="ticker-name">SENSEX</div>
+                    <div class="ticker-value negative">80,426.46 (-1.95%) 236.15</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-center">
+            <input type="text" class="search-bar" placeholder="Search Stocks">
+        </div>
+        
+        <div class="header-right">
+            <div class="nav-menu">
+                <div class="nav-item">Watchlist</div>
+                <div class="nav-item">Options</div>
+                <div class="nav-item">Chart Analyzer</div>
+                <div class="nav-item">Portfolio</div>
+            </div>
+            <div class="user-avatar">👤</div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <span class="watchlist-title">Default Watchlist 1</span>
+                <div class="watchlist-actions">
+                    <button class="action-btn">⚙️</button>
+                    <button class="action-btn">+</button>
+                </div>
+            </div>
+            
+            <input type="text" class="watchlist-search" placeholder="Search and add to Watchlist">
+            
+            <div class="watchlist-item">
+                <div class="stock-info">
+                    <div class="stock-symbol">SBIN</div>
+                    <div class="stock-exchange">NSE</div>
+                </div>
+                <div class="stock-price">
+                    <div class="price-value">856.95</div>
+                    <div class="price-change negative">▼ 4.20 (-0.49%)</div>
+                </div>
+            </div>
+            
+            <div class="watchlist-item">
+                <div class="stock-info">
+                    <div class="stock-symbol">SBIN</div>
+                    <div class="stock-exchange">BSE</div>
+                </div>
+                <div class="stock-price">
+                    <div class="price-value">857.00</div>
+                    <div class="price-change negative">▼ 4.05 (-0.47%)</div>
+                </div>
+            </div>
+            
+            <div class="watchlist-item">
+                <div class="stock-info">
+                    <div class="stock-symbol">IOC</div>
+                    <div class="stock-exchange">NSE</div>
+                </div>
+                <div class="stock-price">
+                    <div class="price-value">145.04</div>
+                    <div class="price-change negative">▼ 1.18 (-0.81%)</div>
+                </div>
+            </div>
+            
+            <div class="watchlist-item">
+                <div class="stock-info">
+                    <div class="stock-symbol">IOC</div>
+                    <div class="stock-exchange">BSE</div>
+                </div>
+                <div class="stock-price">
+                    <div class="price-value">145.05</div>
+                    <div class="price-change negative">▼ 1.10 (-0.75%)</div>
+                </div>
+            </div>
+            
+            <div class="watchlist-item">
+                <div class="stock-info">
+                    <div class="stock-symbol">ETERNAL</div>
+                    <div class="stock-exchange">NSE</div>
+                </div>
+                <div class="stock-price">
+                    <div class="price-value">321.00</div>
+                    <div class="price-change negative">▼ 11.25 (-3.39%)</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; padding: 12px; background: rgba(0, 212, 170, 0.1); border-radius: 8px; font-size: 12px;">
+                <div style="color: #00d4aa; font-weight: 600; margin-bottom: 4px;">💡 Navigating Nubra's Watchlist</div>
+                <div style="color: #8b949e;">Watch demo</div>
+            </div>
+        </div>
+        
+        <div class="main-trading-area">
+            <div class="trading-header">
+                <div class="stock-info-header">
+                    <div>
+                        <div class="stock-name">IOC</div>
+                        <div class="stock-details">
+                            <span>NSE</span>
+                            <span>•</span>
+                            <span>1m</span>
+                        </div>
+                    </div>
+                    <div class="stock-price-large negative">
+                        145.04 ▼ 1.18 (-0.81%)
+                    </div>
+                </div>
+                <div class="trading-controls">
+                    <button class="buy-btn">Buy</button>
+                    <button class="sell-btn">Sell</button>
+                </div>
+            </div>
+            
+            <div class="chart-area">
+                <div class="chart-main">
+                    <div class="chart-tabs">
+                        <button class="chart-tab active">Overview</button>
+                        <button class="chart-tab">Fundamentals</button>
+                        <button class="chart-tab">Option Chain</button>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-overlay">
+                            IOC • 1 • NSE &nbsp;&nbsp; O 144.39 H 144.90 L 144.85 C 144.90 +0.02 (+0.01%)
+                        </div>
+                        Standard Trading Chart - Limited AI Integration
+                        <div style="position: absolute; bottom: 16px; right: 16px; font-size: 12px; color: #8b949e;">
+                            Volume: 30.66K
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-sidebar">
+                    <button style="width: 100%; padding: 12px; background: #2d3748; color: white; border: none; border-radius: 6px; margin-bottom: 16px; cursor: pointer;">
+                        Compare Chart
+                    </button>
+                    
+                    <div style="background: #2d3748; padding: 16px; border-radius: 8px; margin-bottom: 16px;">
+                        <div style="font-size: 14px; font-weight: 600; margin-bottom: 12px;">Chart Tools</div>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 12px;">
+                            <button style="background: #4a5568; border: none; color: white; padding: 8px 4px; border-radius: 4px; cursor: pointer;">📊</button>
+                            <button style="background: #4a5568; border: none; color: white; padding: 8px 4px; border-radius: 4px; cursor: pointer;">📈</button>
+                            <button style="background: #4a5568; border: none; color: white; padding: 8px 4px; border-radius: 4px; cursor: pointer;">📋</button>
+                            <button style="background: #4a5568; border: none; color: white; padding: 8px 4px; border-radius: 4px; cursor: pointer;">↺</button>
+                            <button style="background: #4a5568; border: none; color: white; padding: 8px 4px; border-radius: 4px; cursor: pointer;">⚙️</button>
+                            <button style="background: #4a5568; border: none; color: white; padding: 8px 4px; border-radius: 4px; cursor: pointer;">🔍</button>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #2d3748; padding: 16px; border-radius: 8px;">
+                        <div style="font-size: 14px; font-weight: 600; margin-bottom: 12px;">Market Data</div>
+                        <div style="font-size: 12px; line-height: 1.6; color: #8b949e;">
+                            <div>Open: 144.39</div>
+                            <div>High: 144.90</div>
+                            <div>Low: 144.85</div>
+                            <div>Close: 144.90</div>
+                            <div>Volume: 30.66K</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        
+        <div class="problems">
+            <h3>⚠️ Current Interface Analysis - Areas for Enhancement</h3>
+            <ul>
+                <li><strong>No Strategy Transition Path:</strong> No clear bridge for manual traders to adopt algorithmic strategies</li>
+                <li><strong>Limited AI Integration:</strong> Charts lack intelligent pattern recognition and trading suggestions</li>
+                <li><strong>Static Watchlist:</strong> Watchlist doesn't provide actionable insights or automated alerts</li>
+                <li><strong>Missing Performance Analytics:</strong> No comprehensive view of trading performance and improvement areas</li>
+                <li><strong>Complex Options Interface:</strong> Options trading could be more intuitive with visual strategy builders</li>
+                <li><strong>No Learning Integration:</strong> Interface lacks educational elements for skill development</li>
+                <li><strong>Manual Decision Making:</strong> No algorithmic assistance for entry/exit timing decisions</li>
+                <li><strong>Limited Customization:</strong> Interface doesn't adapt to individual trader preferences and styles</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

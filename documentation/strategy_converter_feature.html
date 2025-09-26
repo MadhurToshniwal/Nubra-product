@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategy Converter Feature - Manual to Algo Transition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .main-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            opacity: 0.9;
+            margin-bottom: 32px;
+        }
+        
+        .problem-statement {
+            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 60px;
+            backdrop-filter: blur(20px);
+        }
+        
+        .problem-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #fecaca;
+        }
+        
+        .problem-content {
+            font-size: 16px;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .feature-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        
+        .feature-description {
+            font-size: 16px;
+            line-height: 1.6;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .feature-example {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 14px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            border-left: 4px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .journey-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px;
+            margin-bottom: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .journey-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+        
+        .journey-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .journey-step {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            transition: all 0.3s ease;
+        }
+        
+        .journey-step:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .journey-step-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+            display: block;
+        }
+        
+        .journey-step-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .journey-step-desc {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .journey-arrow {
+            font-size: 24px;
+            opacity: 0.5;
+            margin: 0 10px;
+        }
+        
+        .mockup-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            padding: 50px;
+            margin-bottom: 60px;
+        }
+        
+        .mockup-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+        
+        .mockup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+        
+        .mockup-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .mockup-card-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .mockup-interface {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            min-height: 300px;
+        }
+        
+        .interface-header {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+        
+        .interface-content {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .pattern-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 12px;
+            margin: 8px 0;
+            border-left: 3px solid #4ade80;
+        }
+        
+        .confidence-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #34d399);
+            border-radius: 3px;
+        }
+        
+        .benefits-section {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 30px;
+            padding: 50px;
+            margin-bottom: 60px;
+        }
+        
+        .benefits-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #6ee7b7;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+        
+        .benefit-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 24px;
+            border-left: 4px solid #10b981;
+        }
+        
+        .benefit-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #6ee7b7;
+        }
+        
+        .benefit-desc {
+            font-size: 14px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        .cta-section {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 50px;
+            backdrop-filter: blur(20px);
+        }
+        
+        .cta-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .cta-subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 32px;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 30px;
+            border: none;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="main-title">Strategy Converter</h1>
+            <p class="subtitle">Seamlessly transition from manual trading to algorithmic automation</p>
+        </div>
+        
+        <div class="problem-statement">
+            <h2 class="problem-title">🚫 The Challenge Manual Traders Face</h2>
+            <div class="problem-content">
+                <strong>78% of traders avoid algorithmic trading</strong> due to psychological barriers, lack of technical knowledge, 
+                and fear of losing control. Our research shows that manual traders struggle with:
+                <br><br>
+                • <strong>Trust Issues:</strong> Fear that algorithms won't understand market nuances<br>
+                • <strong>Complexity Overwhelm:</strong> Technical barriers and coding requirements<br>
+                • <strong>Loss of Control:</strong> Inability to intervene during market volatility<br>
+                • <strong>Learning Curve:</strong> Steep transition from discretionary to systematic trading<br>
+                • <strong>Performance Anxiety:</strong> Uncertainty about algorithm performance vs manual skills
+            </div>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3 class="feature-title">Pattern Analysis Engine</h3>
+                <p class="feature-description">
+                    AI-powered system that analyzes your trading history to identify consistent patterns, 
+                    decision triggers, and successful strategies that can be automated.
+                </p>
+                <div class="feature-example">
+                    🎯 Detected Pattern:<br>
+                    "Buy NIFTY Calls when RSI &lt; 30 + Volume &gt; 1.5x avg"<br>
+                    Success Rate: 73% | Avg Return: 18%
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3 class="feature-title">Visual Rule Builder</h3>
+                <p class="feature-description">
+                    Transform identified patterns into visual, easy-to-understand algorithmic rules 
+                    using drag-and-drop interfaces without any coding knowledge.
+                </p>
+                <div class="feature-example">
+                    IF RSI &lt; 30 AND Volume &gt; 1.5x<br>
+                    → BUY NIFTY CALL<br>
+                    → EXIT at +15% OR -5%<br>
+                    → Max Risk: 2% per trade
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">⚖️</div>
+                <h3 class="feature-title">Hybrid Control System</h3>
+                <p class="feature-description">
+                    Start with partial automation - control entries manually while letting algorithms 
+                    handle exits, or vice versa. Gradually increase automation as confidence grows.
+                </p>
+                <div class="feature-example">
+                    Phase 1: Manual Entry + Auto Exit<br>
+                    Phase 2: Auto Entry + Manual Exit<br>
+                    Phase 3: Full Automation + Alerts<br>
+                    Phase 4: Complete Algorithmic Trading
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">Performance Intelligence</h3>
+                <p class="feature-description">
+                    Real-time comparison between your manual trades and algorithmic suggestions, 
+                    showing exactly where automation could improve your results.
+                </p>
+                <div class="feature-example">
+                    Manual Trading: +12.5% (3 months)<br>
+                    Algo Simulation: +18.7% (same period)<br>
+                    Missed Opportunities: 6 trades<br>
+                    Emotional Decisions Avoided: 12
+                </div>
+            </div>
+        </div>
+        
+        <div class="journey-section">
+            <h2 class="journey-title">🚀 Your Transformation Journey</h2>
+            <div class="journey-steps">
+                <div class="journey-step">
+                    <div class="journey-step-icon">👁️</div>
+                    <div class="journey-step-title">Observe & Analyze</div>
+                    <div class="journey-step-desc">System learns your trading patterns while you trade normally</div>
+                </div>
+                <div class="journey-arrow">→</div>
+                <div class="journey-step">
+                    <div class="journey-step-icon">🔧</div>
+                    <div class="journey-step-title">Convert & Visualize</div>
+                    <div class="journey-step-desc">Patterns become visual algorithmic rules you can understand</div>
+                </div>
+                <div class="journey-arrow">→</div>
+                <div class="journey-step">
+                    <div class="journey-step-icon">⚖️</div>
+                    <div class="journey-step-title">Hybrid Testing</div>
+                    <div class="journey-step-desc">Start with partial automation to build confidence</div>
+                </div>
+                <div class="journey-arrow">→</div>
+                <div class="journey-step">
+                    <div class="journey-step-icon">🤖</div>
+                    <div class="journey-step-title">Full Automation</div>
+                    <div class="journey-step-desc">Graduate to complete algorithmic trading mastery</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mockup-section">
+            <h2 class="mockup-title">💻 Strategy Converter Interface Preview</h2>
+            <div class="mockup-grid">
+                <div class="mockup-card">
+                    <h3 class="mockup-card-title">📈 Pattern Detection Dashboard</h3>
+                    <div class="mockup-interface">
+                        <div class="interface-header">
+                            <span>🔍 Identified Trading Patterns</span>
+                            <span style="font-size: 12px; opacity: 0.7;">Last 90 days analyzed</span>
+                        </div>
+                        <div class="interface-content">
+                            <div class="pattern-item">
+                                <strong>Pattern #1: Momentum Breakout</strong><br>
+                                <small>Entry: Price > 20 EMA + Volume surge</small><br>
+                                <small>Success: 8/11 trades (73%)</small>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" style="width: 73%;"></div>
+                                </div>
+                            </div>
+                            <div class="pattern-item">
+                                <strong>Pattern #2: Support Bounce</strong><br>
+                                <small>Entry: RSI < 35 near support level</small><br>
+                                <small>Success: 6/8 trades (75%)</small>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" style="width: 75%;"></div>
+                                </div>
+                            </div>
+                            <div class="pattern-item">
+                                <strong>Pattern #3: Options Strangle</strong><br>
+                                <small>Entry: High IV + upcoming events</small><br>
+                                <small>Success: 4/5 trades (80%)</small>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" style="width: 80%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mockup-card">
+                    <h3 class="mockup-card-title">🎛️ Hybrid Control Panel</h3>
+                    <div class="mockup-interface">
+                        <div class="interface-header">
+                            <span>⚙️ Automation Settings</span>
+                            <span style="background: #10b981; padding: 4px 8px; border-radius: 12px; font-size: 10px;">ACTIVE</span>
+                        </div>
+                        <div class="interface-content">
+                            <div style="margin-bottom: 16px;">
+                                <strong>Entry Control:</strong> 
+                                <span style="background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 8px; margin-left: 8px;">
+                                    👤 Manual
+                                </span>
+                            </div>
+                            <div style="margin-bottom: 16px;">
+                                <strong>Exit Control:</strong> 
+                                <span style="background: rgba(16,185,129,0.2); padding: 4px 8px; border-radius: 8px; margin-left: 8px;">
+                                    🤖 Automated
+                                </span>
+                            </div>
+                            <div style="margin-bottom: 16px;">
+                                <strong>Risk Management:</strong> 
+                                <span style="background: rgba(16,185,129,0.2); padding: 4px 8px; border-radius: 8px; margin-left: 8px;">
+                                    🤖 Automated
+                                </span>
+                            </div>
+                            <div style="margin-top: 20px; padding: 12px; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                                <small><strong>Current Phase:</strong> Hybrid Mode (Week 2)</small><br>
+                                <small><strong>Next Step:</strong> Auto-entry in 1 week</small><br>
+                                <small><strong>Progress:</strong> 40% automated</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="benefits-section">
+            <h2 class="benefits-title">✨ Why Strategy Converter Works</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <h3 class="benefit-title">🧠 Psychological Safety</h3>
+                    <p class="benefit-desc">
+                        Gradual transition reduces anxiety and builds confidence through familiar patterns 
+                        and maintained control over critical decisions.
+                    </p>
+                </div>
+                
+                <div class="benefit-item">
+                    <h3 class="benefit-title">🎯 Personalized Algorithms</h3>
+                    <p class="benefit-desc">
+                        Algorithms built from YOUR trading style, not generic strategies, ensuring 
+                        better alignment with your risk tolerance and preferences.
+                    </p>
+                </div>
+                
+                <div class="benefit-item">
+                    <h3 class="benefit-title">📈 Proven Performance</h3>
+                    <p class="benefit-desc">
+                        See exact historical performance comparison between manual and automated execution 
+                        before committing to full automation.
+                    </p>
+                </div>
+                
+                <div class="benefit-item">
+                    <h3 class="benefit-title">🛡️ Risk Mitigation</h3>
+                    <p class="benefit-desc">
+                        Eliminates emotional trading decisions while maintaining human oversight 
+                        for unprecedented market conditions.
+                    </p>
+                </div>
+                
+                <div class="benefit-item">
+                    <h3 class="benefit-title">🎓 Learning Acceleration</h3>
+                    <p class="benefit-desc">
+                        Understand algorithmic trading concepts through your own familiar strategies, 
+                        making complex concepts easier to grasp.
+                    </p>
+                </div>
+                
+                <div class="benefit-item">
+                    <h3 class="benefit-title">⚡ Competitive Edge</h3>
+                    <p class="benefit-desc">
+                        Combine human intuition with algorithmic precision and speed, 
+                        getting the best of both manual and automated trading.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cta-section">
+            <h2 class="cta-title">Ready to Transform Your Trading?</h2>
+            <p class="cta-subtitle">
+                Join the revolution from manual to algorithmic trading with confidence and control
+            </p>
+            <button class="cta-button">Start Your Conversion Journey</button>
+        </div>
+    </div>
+</body>
+</html>
